@@ -13,8 +13,8 @@ not a document.
 
 ## Write a new document
 
-1. Find the Room (`rooms_list`). If the member did not say which Room and more than one fits, ask.
-2. Check it does not exist already: `room_search` for its subject, or `room_list` on `/documents`.
+1. Find the Room (`list_rooms`). If the member did not say which Room and more than one fits, ask.
+2. Check it does not exist already: `room_search` for its subject, or `list_room_files` on `/documents`.
    Update the existing document instead of writing a second one.
 3. `room_write` with the path and the whole text as `content`. Leave `base` out.
 4. Give the member the `href` the tool returned.

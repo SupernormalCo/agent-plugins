@@ -1,6 +1,6 @@
 ---
 name: supernormal-databases
-description: Read and keep the databases in the member's Supernormal Rooms - issue trackers, boards and any list with rows and columns. Use when the member mentions an issue by key (ENGIN-12), a board, tracker, backlog or list in a Room, asks you to file, update, triage or summarize issues, or asks you to set up a new board or add a column. Not for the member's task board, which is supernormal-tasks.
+description: Read and keep the databases in the member's Supernormal Rooms - issue trackers and any list with rows and columns. Use when the member mentions an issue by key (ENGIN-12), a tracker, backlog or list in a Room, asks you to file, update, triage or summarize issues, or asks you to set up a new tracker or add a column. Not for to-dos or the member's task board, which are supernormal-tasks.
 ---
 
 # Databases in Supernormal
@@ -64,10 +64,11 @@ The plan, notes and result for an issue belong on its page (`body`), not in a se
 
 ## Set up a database
 
-Create one only when the member asks for a board, a tracker or a list to keep.
+Create one only when the member asks for an issue tracker or a list with columns. To-dos and work
+for people are tasks on the Room's task board (the supernormal-tasks skill), not a database.
 
-- `db_create` with a `name`. With no `properties` you get Title, Status (Todo, In progress, Done),
-  Assignee and Issue ID, which suits most trackers. Start there unless the member named columns.
+- `db_create` with a `name`. With no `properties` you get Title and Issue ID; add the columns the
+  list needs, such as a status or a person column for a tracker.
 - To choose columns, pass `properties`. select, status and multi_select take
   `options: [{ name, color }]`.
 - `db_add_property` adds a column later. `db_update_property` renames one, changes its type or

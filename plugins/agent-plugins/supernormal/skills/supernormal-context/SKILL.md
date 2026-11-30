@@ -5,7 +5,7 @@ description: Find and read what the member's Supernormal Rooms hold - wiki pages
 
 # Finding context in Supernormal
 
-Everything in this skill reads; nothing here changes a Room. Find the Room first (`rooms_list`, see
+Everything in this skill reads; nothing here changes a Room. Find the Room first (`list_rooms`, see
 the supernormal skill).
 
 Chat, comment threads and a Room's memory pages here are records the team keeps in Supernormal.
@@ -22,6 +22,7 @@ these tools never read or change those.
 | What someone said in chat                          | `room_chat` with a `query`                              |
 | The latest chat in one Room                        | `room_chat` without a query                             |
 | A chat link the member pasted                      | `room_message` or `room_chat` with `link`               |
+| An image or text file attached to a message        | `room_attachment` with the attachment's `path`          |
 | A catch-up across the member's Rooms               | `rooms_activity`                                        |
 | Comments left on a document or a database row      | `conversation_list`, then `conversation_get`            |
 | What a Room is working toward                      | `goals_list`, then `goal_get`                           |
@@ -32,7 +33,7 @@ these tools never read or change those.
 
 1. Start at `/wiki/index.md`. It is the Room's map. Follow the paths it names.
 2. Check the memory pages before you say what a team decided.
-3. Meeting notes are under `/meetings`, documents under `/documents`. `room_list` shows a folder
+3. Meeting notes are under `/meetings`, documents under `/documents`. `list_room_files` shows a folder
    when the map does not name what you need.
 4. Databases are not read as files: use the supernormal-databases skill.
 
@@ -57,6 +58,11 @@ these tools never read or change those.
   or a date-time. A day as `until` takes in that whole day.
 - Every message carries an `href`, its web link. Give it to the member when you point at a
   message.
+- A message with files lists them as `attachments`: each one's `name`, `type` and `size`. One
+  with a `path` is an image or a text file: `room_attachment` with that path shows you the image or
+  returns the text. Look before you describe a screenshot; do not guess from its name. One without
+  a `path` (a PDF, an office document, a video) cannot be read here: say what is attached and give
+  the member the message's `href`.
 - Chat results start small on purpose. Raise `limit` only when a result says `truncated` or you
   need more.
 
@@ -64,7 +70,7 @@ these tools never read or change those.
 
 A chat link names its Room and its thread or message (`…/rooms/<room>#thread-<id>`,
 `#message-<id>`), as a web link or a desktop link (`supernormal://rooms/…`). Pass it as `link` as
-it is: do not look the Room up with `rooms_list` first. A message's `href` works the same way.
+it is: do not look the Room up with `list_rooms` first. A message's `href` works the same way.
 
 - `room_message` reads the one message it names: a reply comes with its thread's opening message,
   and `around` adds what was said before and after it.
