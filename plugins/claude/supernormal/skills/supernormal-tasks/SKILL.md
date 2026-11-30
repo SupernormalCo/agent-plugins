@@ -103,8 +103,8 @@ board), first show them the list: each task's title and who gets it. Every teamm
 notified, so wait for the member's yes before you create them. Then make them all in one
 `task_create` with `tasks: [...]`, up to 25, each with the fields above, not one call per task.
 Give a task `status: "done"` (and `note`, what was done) only when the member says that work is
-already finished, never from a meeting or a chat alone; `"in_progress"` and `"needs_input"`
-(with `note`) work the same way. Each task succeeds or fails on its own: tell the member how many were
+already finished, never from a meeting or a chat alone; `"in_progress"` and `"needs_input"` (with
+`note`) work the same way. Each task succeeds or fails on its own: tell the member how many were
 made and which were refused and why.
 
 If the Room refuses the assignee (someone the member cannot assign to), tell the member; do not
