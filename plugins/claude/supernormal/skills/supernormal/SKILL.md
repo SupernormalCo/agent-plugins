@@ -1,13 +1,13 @@
 ---
 name: supernormal
-description: Start here whenever you use the Supernormal connector. Says what a Room is, how to find the right one, what you may and may not change, and which Supernormal skill to read for the job at hand (finding context, documents, databases, tasks, connected apps). Use when the member mentions Supernormal, a Room, their meetings, notes, task board or a Room's issue tracker, or before your first Supernormal tool call in a conversation.
+description: Start here whenever you use the Supernormal connector. Says what a Room is, how to find the right one, what you may and may not change, and which Supernormal skill to read for the job at hand (finding context, documents, databases, tasks, connected apps). Use when the member mentions Supernormal, a Room, their meetings, notes, tasks or a Room's issue tracker, or before your first Supernormal tool call in a conversation.
 ---
 
 # Supernormal
 
-A Room is a shared workspace: a wiki, documents, meeting notes, databases, a task board and a chat.
+A Room is a shared workspace: a wiki, documents, meeting notes, databases, tasks and a chat.
 You act as the signed-in member and see only the Rooms they can see. Their home Room is theirs
-alone: their notes, meetings and task board.
+alone: their notes, meetings and tasks. A DM has no tasks.
 
 This skill is the map. Read the skill for the area you are about to work in before you call its
 tools; each one is short.
@@ -17,7 +17,7 @@ tools; each one is short.
 | You are about to                                                         | Read                    | Tools it covers                                                                                                                                                                                  |
 | ------------------------------------------------------------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Find or read something: files, chat, comments, goals, what changed       | `supernormal-context`   | `room_read`, `room_search`, `room_chat`, `room_message`, `room_attachment`, `rooms_activity`, `conversation_list`, `conversation_get`, `goals_list`, `goal_get`, `room_events`, `memory_history` |
-| Write, rename or move a document                                         | `supernormal-documents` | `list_room_files`, `room_write`, `room_move`, `room_transfer`                                                                                                                                    |
+| Write, rename, move or open a document                                   | `supernormal-documents` | `list_room_files`, `room_open`, `room_write`, `room_move`, `room_transfer`                                                                                                                       |
 | Work with a board, issue tracker or any list with rows                   | `supernormal-databases` | every `db_` tool                                                                                                                                                                                 |
 | Pick up, report on, create or move a task                                | `supernormal-tasks`     | `tasks_list`, `task_get`, `task_create`, `task_comment`, `task_update`, `task_move`                                                                                                              |
 | Read from or act in an app connected to a Room (mail, calendar, tracker) | `supernormal-apps`      | `room_connectors`, `connector_tools`, `connector_execute`, `connector_execute_write`                                                                                                             |

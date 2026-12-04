@@ -1,6 +1,6 @@
 ---
 name: supernormal-documents
-description: Write, edit, rename and move documents in the member's Supernormal Rooms. Use when the member asks you to save, draft, write up or update something in a Room (a doc, a plan, notes, a wiki page), to add a decision or learning to a Room's memory, or to move a file or a meeting into another Room.
+description: Write, edit, open, rename and move documents in the member's Supernormal Rooms. Use when the member asks you to save, draft, write up or update something in a Room (a doc, a plan, notes, a wiki page), to open or show them a document so they can read or edit it, to add a decision or learning to a Room's memory, or to move a file or a meeting into another Room.
 ---
 
 # Documents in Supernormal
@@ -40,6 +40,18 @@ a minute ago. Always pass it when the file already exists.
 
 Read the document's comment threads first when the change is more than a small fix
 (`conversation_list` with `node_path`; see supernormal-context).
+
+## Open a document for the member
+
+`room_open` shows a markdown document beside the chat, where the member can read and edit it live.
+Use it when the member asks to open, see or show a document, or when they would do better editing
+it themselves. When you only need the text, use `room_read`.
+
+- Markdown documents only. For anything else, give the member the file's path.
+- It returns the text and a link. A host that cannot show the document still gets both; give the
+  member the link.
+- The member may edit it while it is open, so `room_read` it again before a `room_write`, and pass
+  that read as `base`.
 
 ## Room memory
 

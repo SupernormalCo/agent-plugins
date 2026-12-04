@@ -24,7 +24,7 @@ these tools never read or change those.
 | A chat link the member pasted                      | `room_message` or `room_chat` with `link`               |
 | An image or text file attached to a message        | `room_attachment` with the attachment's `path`          |
 | A catch-up across the member's Rooms               | `rooms_activity`                                        |
-| Comments left on a document or a database row      | `conversation_list`, then `conversation_get`            |
+| Comments left on a document, or a task's chat      | `conversation_list`, then `conversation_get`            |
 | What a Room is working toward                      | `goals_list`, then `goal_get`                           |
 | When and where a fact came from, or how it changed | `memory_history`                                        |
 | Who changed what, and when                         | `room_events`                                           |
@@ -92,11 +92,13 @@ recently active first. It does not cover the home Room.
 
 ## Comment threads
 
-Members comment on documents and on database rows. These are separate from Room chat, so
+Members comment on documents, and each task has a chat. These are separate from Room chat, so
 `room_chat` never finds them.
 
-- `conversation_list` with `node_path` lists the threads on one document; with `database_id` and
-  `row_id`, the threads on one row.
+- `conversation_list` with `node_path` lists the threads on one document. A database row's
+  comments are the comments in its page: pass the row's page (`/documents/<slug>/rows/<row_id>.md`)
+  as `node_path`.
+- `conversation_list` with `task_id` finds that task's chat.
 - `conversation_get` reads a thread in full.
 - Before you change a document or a row, read its threads: a comment may ask for the change, or
   argue against it.
