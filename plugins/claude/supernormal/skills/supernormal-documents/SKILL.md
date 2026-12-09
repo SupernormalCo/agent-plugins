@@ -27,16 +27,25 @@ Where it goes:
 
 ## Change an existing document
 
-`content` always replaces the whole file, so:
+Edit the part you are changing, the way you edit code:
 
-1. `room_read` the file.
-2. Make your change in the text you read. Keep everything you were not asked to change.
-3. `room_write` the full new text as `content`, and pass the text exactly as `room_read` returned
-   it as `base`.
+1. `room_read` the file. For a long file, pass `offset` and `limit` to read the part you need.
+2. `room_edit` with `old_string`, the exact text to change copied from your read (same spaces,
+   line breaks and markdown), and `new_string`, what replaces it. `old_string` must occur once in
+   the document: add the lines around it to make it unique, or pass `replace_all` to change every
+   occurrence.
+3. For several changes to one file, `room_multi_edit` takes a list of edits, applied in order and
+   all or nothing.
 
-`base` is what keeps other people's work: the Room merges your change with edits members made after
-your read. Without `base` your write replaces whatever is there, including a sentence someone typed
-a minute ago. Always pass it when the file already exists.
+Only the text you quoted changes, so members editing the document keep their place and their own
+changes. An edit fails when you have not read the file, when `old_string` is not found or is found
+more than once, or when someone changed that text since your read. Read the file again, then redo
+the edit.
+
+Rewrite a whole document with `room_write` only when the member asks for a new version of it. Then
+`room_read` it first and pass the text exactly as `room_read` returned it as `base`: the Room merges
+your text with edits members made after your read. Without `base` your write replaces whatever is
+there, including a sentence someone typed a minute ago.
 
 Read the document's comment threads first when the change is more than a small fix
 (`conversation_list` with `node_path`; see supernormal-context).
@@ -50,20 +59,20 @@ it themselves. When you only need the text, use `room_read`.
 - Markdown documents only. For anything else, give the member the file's path.
 - It returns the text and a link. A host that cannot show the document still gets both; give the
   member the link.
-- The member may edit it while it is open, so `room_read` it again before a `room_write`, and pass
-  that read as `base`.
+- The member may edit it while it is open, so `room_read` it again before you change it, and change
+  it with `room_edit`.
 
 ## Room memory
 
 `/wiki/memory/decisions.md` and `/wiki/memory/learnings.md` hold what the Room has decided and
-learned. The Room compiles them itself from chat and meetings.
+learned, and `/wiki/memory/history.md` holds what changed. The Room compiles all three itself from
+chat and meetings, and nothing else writes them.
 
-- Add to them only when the member asks you to record something.
-- They are append-only: `room_read` the page, add your bullet at the end, and write the page back
-  with every existing line unchanged and `base` set. A write that drops or rewords a line is
-  refused.
-- One bullet per fact, in a plain sentence, with the date when it matters.
-- Never write `/wiki/index.md` or `/wiki/memory/history.md`: the Room rewrites them.
+- You cannot write, move or delete them: the Room refuses.
+- When the member asks you to record a decision or a learning, tell them you cannot write a
+  Room's memory from here, and ask them to post it in that Room. The Room adds lasting facts from
+  its chat to memory.
+- Never write `/wiki/index.md`: the Room rewrites it.
 
 ## Paths the Room keeps itself
 

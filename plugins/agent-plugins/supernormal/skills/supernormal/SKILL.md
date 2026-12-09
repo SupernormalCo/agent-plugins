@@ -17,7 +17,7 @@ tools; each one is short.
 | You are about to                                                         | Read                    | Tools it covers                                                                                                                                                                                  |
 | ------------------------------------------------------------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Find or read something: files, chat, comments, goals, what changed       | `supernormal-context`   | `room_read`, `room_search`, `room_chat`, `room_message`, `room_attachment`, `rooms_activity`, `conversation_list`, `conversation_get`, `goals_list`, `goal_get`, `room_events`, `memory_history` |
-| Write, rename, move or open a document                                   | `supernormal-documents` | `list_room_files`, `room_open`, `room_write`, `room_move`, `room_transfer`                                                                                                                       |
+| Write, edit, rename, move or open a document                             | `supernormal-documents` | `list_room_files`, `room_open`, `room_write`, `room_edit`, `room_multi_edit`, `room_move`, `room_transfer`                                                                                       |
 | Work with a board, issue tracker or any list with rows                   | `supernormal-databases` | every `db_` tool                                                                                                                                                                                 |
 | Pick up, report on, create or move a task                                | `supernormal-tasks`     | `tasks_list`, `task_get`, `task_create`, `task_comment`, `task_update`, `task_move`                                                                                                              |
 | Read from or act in an app connected to a Room (mail, calendar, tracker) | `supernormal-apps`      | `room_connectors`, `connector_tools`, `connector_execute`, `connector_execute_write`                                                                                                             |
@@ -47,7 +47,8 @@ would have said or changed and let them do it:
 - Change a goal. You only read goals.
 - Delete a file, add or remove a member, or create or delete a Room.
 - Connect or disconnect an app.
-- Rewrite a Room's memory (`/wiki/memory`). It only takes new bullets (`supernormal-documents`).
+- Write a Room's memory (`/wiki/memory`). The Room compiles it from chat and meetings
+  (`supernormal-documents`).
 
 ## Rules for every Supernormal tool
 
