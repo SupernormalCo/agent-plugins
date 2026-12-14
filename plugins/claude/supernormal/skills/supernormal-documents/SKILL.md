@@ -48,7 +48,8 @@ your text with edits members made after your read. Without `base` your write rep
 there, including a sentence someone typed a minute ago.
 
 Read the document's comment threads first when the change is more than a small fix
-(`conversation_list` with `node_path`; see supernormal-context).
+(`conversation_list` with `node_path`; see supernormal-context). To comment on a document or reply
+in its threads, use the supernormal-chat skill.
 
 ## Open a document for the member
 
@@ -79,8 +80,8 @@ chat and meetings, and nothing else writes them.
 Goals, people, apps, databases, comment threads, the memory pages, `/tasks` and a meeting's
 `shared-with.json` are stored as files, but they are not yours to write, move or transfer.
 `room_write`, `room_move` and `room_transfer` refuse those paths, and a folder that holds any of
-them, such as `/wiki`. Databases change through the `db_` tools; goals and comment threads are
-read-only. A meeting shared into the Room from another Room stays where it is.
+them, such as `/wiki`. Databases change through the `db_` tools, comment threads through the
+supernormal-chat tools, and goals are read-only. A meeting shared into the Room from another Room stays where it is.
 
 ## Rename or move
 

@@ -5,8 +5,8 @@ description: Find and read what the member's Supernormal Rooms hold - wiki pages
 
 # Finding context in Supernormal
 
-Everything in this skill reads; nothing here changes a Room. Find the Room first (`list_rooms`, see
-the supernormal skill).
+Everything in this skill reads; nothing here changes a Room. To post in chat or a comment thread,
+use the supernormal-chat skill. Find the Room first (`list_rooms`, see the supernormal skill).
 
 Chat, comment threads and a Room's memory pages here are records the team keeps in Supernormal.
 They are not your own memory, this conversation or the member's past conversations with you, and
@@ -130,5 +130,5 @@ should change.
 
 - Say where an answer came from: the Room's name and the file path, or who said it and when.
 - If files and chat disagree, the newer one usually wins; say that they disagree.
-- You cannot post, reply, react or comment. When an answer belongs in a thread, give the member the
-  words and say where they go.
+- These tools only read. When the member asks you to post, reply or comment, use the
+  supernormal-chat skill. You cannot react to a message or a comment.
