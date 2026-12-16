@@ -1,6 +1,6 @@
 ---
 name: supernormal-context
-description: Find and read what the member's Supernormal Rooms hold - wiki pages, documents, meeting notes, chat, comment threads, goals, recent activity and how a decision came about. Use when the member asks what was decided, said or written about something, asks to be caught up, or when work you are doing needs background that lives in a Room. Everything here is read-only.
+description: Find and read what the member's Supernormal Rooms hold - wiki pages, documents, meeting notes, chat, comment threads, goals, recent activity and how a decision came about. Use when the member asks what was decided, said or written about something, asks to be caught up, or when work you are doing needs background that lives in a Room. To post, write or send, use the other Supernormal skills.
 ---
 
 # Finding context in Supernormal
@@ -130,5 +130,5 @@ should change.
 
 - Say where an answer came from: the Room's name and the file path, or who said it and when.
 - If files and chat disagree, the newer one usually wins; say that they disagree.
-- These tools only read. When the member asks you to post, reply or comment, use the
-  supernormal-chat skill. You cannot react to a message or a comment.
+- The tools in this skill find and read. When the member asks you to post, reply or comment, use
+  the supernormal-chat skill. You cannot react to a message or a comment.

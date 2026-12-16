@@ -81,7 +81,7 @@ Goals, people, apps, databases, comment threads, the memory pages, `/tasks` and 
 `shared-with.json` are stored as files, but they are not yours to write, move or transfer.
 `room_write`, `room_move` and `room_transfer` refuse those paths, and a folder that holds any of
 them, such as `/wiki`. Databases change through the `db_` tools, comment threads through the
-supernormal-chat tools, and goals are read-only. A meeting shared into the Room from another Room stays where it is.
+supernormal-chat tools, and no tool changes goals. A meeting shared into the Room from another Room stays where it is.
 
 ## Rename or move
 
